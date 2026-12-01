@@ -7,6 +7,11 @@ on:
     # Beijing 16:00 = 08:00 UTC.
     - cron: '0 8 * * *'
   workflow_dispatch:
+  # Bootstrap/retest when the workflow definition changes (not when data is committed).
+  push:
+    paths:
+      - '.github/workflows/ma-monitor.yml'
+      - 'ma-monitor/refresh.py'
 
 permissions:
   contents: write
